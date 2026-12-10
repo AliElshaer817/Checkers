@@ -1,5 +1,5 @@
 import pygame
-from UI.theme import BOARD_SIZE, HUD_HEIGHT
+from checkers.UI.theme import BOARD_SIZE, HUD_HEIGHT
 
 ROWS, COLS = 8, 8
 

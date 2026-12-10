@@ -1,0 +1,8 @@
+[project]
+name = "checkers-main"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "constant>=0.0.4",
+    "pygame>=2.6.1",
+]

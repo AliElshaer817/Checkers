@@ -1,4 +1,4 @@
-from checkers.Rule1 import (
+from checkers.checkers.Rule1 import (
     BoardSetup,
     Piece,
     Move,
@@ -36,9 +36,7 @@ class Board(BoardSetup):
                         if inside(nr, nc) and self.grid[nr][nc] is None:
                             simple_moves.append(Move([(row, col), (nr, nc)]))
 
-        if len(captures) > 0:
-            return captures
-        return simple_moves
+        return captures + simple_moves
 
     def get_moves_from(self, color, row, col):
         all_moves = self.get_moves(color)

@@ -1,4 +1,4 @@
-from Rule1 import BLACK, RED
+from checkers.checkers.Rule1 import BLACK, RED
 
 def evaluate(board):
     score = 0

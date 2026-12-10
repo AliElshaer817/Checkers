@@ -1,4 +1,5 @@
 import pygame
+pygame.init()
 
 # --- Window & Layout Dimensions ---
 BOARD_SIZE = 640
@@ -21,12 +22,7 @@ THEME = {
     "text": (245, 240, 232),
 }
 
-# --- MiniMax depth (difficulty) --- #
-DIFFICULTY_DEPTHS = {
-    "Easy": 1,
-    "Medium": 2,
-    "Hard": 4,
-}
+
 
 
 def load_fonts():

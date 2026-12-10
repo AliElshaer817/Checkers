@@ -1,5 +1,5 @@
 import pygame
-from UI.theme import WIDTH, HUD_HEIGHT, BOARD_SIZE
+from checkers.UI.theme import WIDTH, HUD_HEIGHT, BOARD_SIZE
 
 
 class Button:
@@ -82,12 +82,11 @@ class ScreenUI:
             is_current = btn.action == f"DIFF_{current_difficulty}"
             btn.draw(win, self.fonts["body"], theme, selected=is_current)
 
-    def draw_game_over(self, win, theme, winner):
+    def draw_game_over(self, win, theme, title_text):
         overlay = pygame.Surface((WIDTH, BOARD_SIZE), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 165))
         win.blit(overlay, (0, HUD_HEIGHT))
 
-        title_text = "It's a Draw!" if winner == "Draw" else f"{winner} Wins!"
         msg = self.fonts["title"].render(title_text, True, theme["accent"])
         win.blit(msg, msg.get_rect(center=(WIDTH // 2, HUD_HEIGHT + 260)))
 

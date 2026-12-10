@@ -1,5 +1,12 @@
-from .Rule1 import BLACK, RED
+from checkers.checkers.Rule1 import BLACK, RED
+from checkers.Evaluation import evaluate
 
+
+DIFFICULTY_DEPTHS = {
+    "Easy": 1,
+    "Medium": 2,
+    "Hard": 4,
+}
 def minimax(board, depth, current_turn):
 
     winner = board.winner(current_turn)
@@ -14,7 +21,7 @@ def minimax(board, depth, current_turn):
         return 0, None
 
     if depth == 0:
-        return board.evaluate(), None
+        return evaluate(board), None
 
     moves = board.get_moves(current_turn)
 
