@@ -71,16 +71,7 @@ class BoardUI:
             else:
                 pygame.draw.circle(win, theme["valid"], (cx, cy), 11)
 
-    def draw(
-        self,
-        win,
-        board_grid,
-        theme,
-        selected=None,
-        valid_moves=(),
-        hover_cell=None,
-        skip_cell=None,
-    ):
+    def draw(self,win,board_grid,theme,selected=None,valid_moves=(),hover_cell=None,skip_cell=None,):
         self._draw_squares(win, theme)
 
         if hover_cell is not None and hover_cell != selected:
@@ -104,8 +95,7 @@ class BoardUI:
         self._draw_valid_moves(win, valid_moves, theme)
 
     def animate_move(
-        self, win, board_grid, path, piece_code, theme, clock, frames_per_step=22
-    ):
+        self, win, board_grid, path, piece_code, theme, clock, frames_per_step=22):
         """Smoothly slide a piece along a list of (row, col) waypoints."""
         if not path or len(path) < 2:
             return
