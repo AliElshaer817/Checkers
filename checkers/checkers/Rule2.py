@@ -3,7 +3,7 @@ from checkers.checkers.Rule1 import (
     Piece,
     Move,
     BOARD_SIZE,
-    RED,
+    WHITE,
     BLACK,
     DRAW_LIMIT,
     inside,
@@ -87,7 +87,7 @@ class Board(BoardSetup):
             results.append(Move(path, captured))
 
     def _king_row(self, color):
-        if color == RED:
+        if color == WHITE:
             return 0
         return BOARD_SIZE - 1
 
@@ -110,10 +110,10 @@ class Board(BoardSetup):
     def winner(self, current_turn, moves_without_progress=0):
         if moves_without_progress >= DRAW_LIMIT:
             return "draw"
-        if self.count(RED) == 0:
+        if self.count(WHITE) == 0:
             return BLACK
         if self.count(BLACK) == 0:
-            return RED
+            return WHITE
         if len(self.get_moves(current_turn)) == 0:
             return opponent(current_turn)
         return None
