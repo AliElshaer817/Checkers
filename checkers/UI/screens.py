@@ -40,9 +40,9 @@ class ScreenUI:
 
         # AI Difficulty screen
         self.difficulty_buttons = [
-            Button(cx - 140, 240, 280, 58, "Easy", "DIFF_Easy"),
-            Button(cx - 140, 315, 280, 58, "Medium", "DIFF_Medium"),
-            Button(cx - 140, 390, 280, 58, "Hard", "DIFF_Hard"),
+            Button(cx - 140, 240, 280, 58, "Easy", "Easy"),
+            Button(cx - 140, 315, 280, 58, "Medium", "Medium"),
+            Button(cx - 140, 390, 280, 58, "Hard", "Hard"),
             Button(cx - 100, 485, 200, 50, "Back", "MENU"),
         ]
 
