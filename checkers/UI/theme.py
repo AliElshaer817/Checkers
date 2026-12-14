@@ -22,9 +22,6 @@ THEME = {
     "text": (245, 240, 232),
 }
 
-
-
-
 def load_fonts():
     return {
         "title": pygame.font.SysFont("arial", 52, bold=True),
