@@ -1,4 +1,4 @@
-from checkers.checkers.Rule1 import BLACK, RED
+from checkers.checkers.Rule1 import BLACK, WHITE
 from checkers.Evaluation import evaluate
 
 
@@ -14,7 +14,7 @@ def minimax(board, depth, current_turn):
     if winner == BLACK:
         return 100000, None
 
-    if winner == RED:
+    if winner == WHITE:
         return -100000, None
 
     if winner == "draw":
@@ -36,7 +36,7 @@ def minimax(board, depth, current_turn):
             evaluation, _ = minimax(
                 new_board,
                 depth - 1,
-                RED
+                WHITE
             )
 
             if evaluation > max_eval:
