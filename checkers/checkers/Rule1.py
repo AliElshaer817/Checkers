@@ -1,13 +1,13 @@
 BOARD_SIZE = 8
-RED = "red"
+WHITE = "white"
 BLACK = "black"
 DRAW_LIMIT = 40
 
 
 def opponent(color):
-    if color == RED:
+    if color == WHITE:
         return BLACK
-    return RED
+    return WHITE
 
 
 def inside(row, col):
@@ -15,7 +15,7 @@ def inside(row, col):
 
 
 def forward_step(color):
-    if color == RED:
+    if color == WHITE:
         return -1
     return 1
 
@@ -31,7 +31,7 @@ class Piece:
         return (forward_step(self.color),)
 
     def __repr__(self):
-        if self.color == RED:
+        if self.color == WHITE:
             return "R" if self.king else "r"
         return "B" if self.king else "b"
 
@@ -73,7 +73,7 @@ class BoardSetup:
                     if row < 3:
                         self.grid[row][col] = Piece(BLACK)
                     elif row > 4:
-                        self.grid[row][col] = Piece(RED)
+                        self.grid[row][col] = Piece(WHITE)
 
     def copy(self):
         new_board = BoardSetup()
