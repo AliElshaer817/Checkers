@@ -1,4 +1,4 @@
-from checkers.checkers.Rule1 import BLACK, RED
+from checkers.checkers.Rule1 import BLACK, WHITE
 
 def evaluate(board):
     score = 0
@@ -15,18 +15,18 @@ def evaluate(board):
                     score += 2
             elif piece.color == BLACK and piece.king:
                 score += 18
-            elif piece.color == RED and not piece.king:
+            elif piece.color == WHITE and not piece.king:
                 score -= 10
                 score -= (7-i) * 1
                 if i == 7:
                     score -= 2
-            elif piece.color == RED and piece.king:
+            elif piece.color == WHITE and piece.king:
                 score -= 18
 
             if 2 <= i <= 5 and 2 <= j <= 5:
                 if piece.color == BLACK:
                     score += 1
-                elif piece.color == RED:
+                elif piece.color == WHITE:
                     score -= 1
 
     return score
